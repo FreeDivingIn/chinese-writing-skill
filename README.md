@@ -1,4 +1,4 @@
-# Chinese Knowledge Writing v2.5.0
+# Chinese Knowledge Writing v2.5.1
 
 基于中文知识写作项目 v2.0 的模块化重构，参考 [Clarity v0.2.1](https://github.com/addyosmani/clarity/blob/main/SKILL.md) 的按需加载、模式分离和诊断/评估结构。新增研究与阶段控制参考文件。保留七项原则及真实性、作者保真和编辑授权约束。
 
@@ -14,7 +14,7 @@
 - references/：按需读取的八份参考文件；细化各阶段执行，不另设平台配置。
 - scripts/：中文文本诊断，不判定 AI 作者身份。
 - evals/：评估协议与人工构造的回归用例。
-- samples/：人工构造示例，不是模型评测结果。
+- `records/`：运行时按需创建的本地目录，用于保存用户要求保留的执行记录。目录由 Git 忽略。
 - tests/：本地脚本与引用完整性测试。
 
 ## 更新与迭代
@@ -23,11 +23,13 @@
 
 修改后的检查顺序：
 
-1. 同步改动：规则或路由变更时，一起检查相关 `references/`、`samples/` 与 `evals/`；新增或改名参考文件时，更新 `SKILL.md` 模式表的必读文件、文内链接和 `tests/test_skill.py`。
+1. 同步改动：规则或路由变更时，一起检查相关 `references/` 与 `evals/`；新增或改名参考文件时，更新 `SKILL.md` 模式表的必读文件、文内链接和 `tests/test_skill.py`。
 2. 本地检查：在包根目录运行 `python3 -m unittest discover -s tests`，确认脚本测试、参考文件引用和关键标题通过；有失败先修正再交付。
 3. 规则评估：涉及写作规则或评审标准的变化，按 `evals/JUDGE.md` 使用相同模型、输入、资料、工具范围及设置对旧版和新版做盲评对照，记录模型、日期、输入、资料快照、工具限制和完整输出。
 4. 回归用例：将新发现的场景补入 `evals/cases.jsonl`，保持 `id` 唯一。用例和评估记录是人工设计的回归材料，不是已验证的基准结果。
 5. 发布版本：检查和评估通过后，同步更新 `SKILL.md` 与 README 的版本号，并在本节记录本次变化与受影响文件。
+
+v2.5.1 移除随包分发的 `samples/`，在 `SKILL.md` 中补充本地执行记录约定，并通过 `.gitignore` 忽略 `records/`。
 
 ## 来源与变更
 
